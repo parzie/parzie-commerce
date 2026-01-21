@@ -1,0 +1,92 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "required": true
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    },
+    "salePrice": {
+      "type": "decimal"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "gender": {
+      "type": "enumeration",
+      "default": "unisex",
+      "enum": [
+        "men",
+        "women",
+        "unisex"
+      ]
+    },
+    "material": {
+      "type": "string"
+    },
+    "fit": {
+      "type": "enumeration",
+      "default": "regular",
+      "enum": [
+        "slim",
+        "regular",
+        "oversize"
+      ]
+    },
+    "care": {
+      "type": "richtext"
+    },
+    "publishedDate": {
+      "type": "datetime",
+      "required": false
+    },
+    "product_variants": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-variant.product-variant",
+      "mappedBy": "product"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "products"
+    },
+    "lookbooks": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::lookbook.lookbook",
+      "mappedBy": "products"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}
